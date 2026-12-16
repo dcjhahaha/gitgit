@@ -1,0 +1,26 @@
+<view class="hub-page">
+  <view class="hub-heading">{{role==='worker'?'打手主页':'陪玩服务'}}</view>
+  <view wx:if="{{loading}}" class="hub-card hub-subtitle">正在读取身份…</view>
+  <view wx:elif="{{error}}" class="hub-card"><view class="hub-subtitle">{{error}}</view><view class="hub-action" bindtap="refresh">重新加载</view></view>
+  <view wx:elif="{{role==='worker'}}" class="hub-card crew-profile">
+    <view class="crew-profile-row">
+      <image class="crew-avatar" src="{{avatarUrl || '/assets/profile/avatar.png'}}" mode="aspectFill" binderror="avatarError"/>
+      <view class="crew-profile-copy">
+        <view class="crew-name">{{displayName}}</view>
+        <view wx:if="{{workerCategory}}" class="crew-category">{{workerCategory}}</view>
+        <text class="crew-status {{!acceptingOrders?'paused':''}}">{{acceptingOrders?'接单权限已开通':'已暂停接新单'}}</text>
+      </view>
+    </view>
+    <view class="crew-actions">
+      <button class="crew-edit" bindtap="editProfile" hover-class="hub-pressed">编辑头像与昵称</button>
+      <button class="crew-work" bindtap="work" hover-class="hub-pressed">进入工作台 ›</button>
+    </view>
+  </view>
+  <view wx:else class="hub-card hub-hero"><image class="hub-hero-icon" src="/assets/tab-crew-active.png"/>
+    <view class="hub-card-title">{{role==='admin'?'俱乐部管理':'加入俱乐部打手团队'}}</view>
+    <view class="hub-subtitle">{{role==='admin'?'查看订单、审核入驻、管理打手与处理转单。':'提交资料、安排试打考核，通过后可接单。'}}</view>
+    <view class="hub-action" bindtap="work" hover-class="hub-pressed">{{role==='admin'?'进入总管理台':'申请入驻 / 查看进度'}} ›</view>
+  </view>
+  <view class="hub-card" bindtap="browse" hover-class="hub-pressed"><view class="hub-card-title">我是老板，想找队友</view><view class="hub-subtitle">先选文官或武官项目，预约后由已审核打手接单。</view><view class="hub-link">去选项目 ›</view></view>
+  <view class="hub-note">打手完结需上传图片，由客服审核后交给老板确认。</view>
+</view>

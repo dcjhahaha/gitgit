@@ -1,0 +1,14 @@
+<view class="page"><view class="title">打手入驻</view><view class="muted">提交资料 → 资料初审 → 试打考核 → 开通接单</view>
+<view wx:if="{{loading}}" class="empty">正在读取申请…</view>
+<view wx:elif="{{error}}" class="card empty"><view>{{error}}</view><button class="secondary" bindtap="refresh">重试</button></view>
+<block wx:else>
+<view wx:if="{{application}}" class="card"><view class="service-name">{{application.status==='pending'?'资料初审中':application.status==='assessing'?'等待试打考核':application.status==='approved'?(application.assessment&&application.assessment.status==='passed'?'已通过考核':'入驻已通过'):'申请已退回，可补充后重申'}}</view><view class="muted">{{application.status==='pending'?'管理员初审后会安排试打考核，请留意本页进度。':application.reviewReason}}</view><view wx:if="{{application.assessment}}" class="notice"><view>考核安排：{{application.assessment.instructions}}</view><view wx:if="{{application.assessment.resultReason}}">考核结果：{{application.assessment.resultReason}}</view></view><button wx:if="{{application.status==='approved'}}" class="primary" bindtap="desk">进入打手工作台</button></view>
+<block wx:if="{{!application || application.status==='rejected'}}">
+<view class="form-section"><view class="field-label">打手昵称</view><input class="input" value="{{name}}" data-field="name" bindinput="input" maxlength="24" placeholder="用于接单展示"/>
+<view class="field-label">联系微信 / 手机号</view><input class="input" value="{{contact}}" data-field="contact" bindinput="input" maxlength="20" placeholder="用于管理员联系安排考核"/>
+<view class="field-label">申请服务类型</view><picker range="{{types}}" bindchange="categoryChange"><view class="picker">{{category}} ⌄</view></picker>
+<view class="field-label">擅长内容与可服务时间</view><textarea value="{{experience}}" data-field="experience" bindinput="input" maxlength="300" placeholder="介绍游戏经验、擅长地图、娱乐或护航能力，以及可接单时段"/></view>
+<checkbox-group class="consent" bindchange="consentChange"><label><checkbox value="agree" checked="{{consent}}" color="#df542f"/>我同意将昵称、联系方式和服务资料用于俱乐部入驻考核；通过后昵称、服务类型、已完成订单接单金额和单数用于服务展示与排行榜。</label></checkbox-group>
+<button class="primary" bindtap="submit" disabled="{{busy}}" loading="{{busy}}">{{application?'重新提交申请':'提交入驻申请'}}</button></block>
+<view class="footer-note">资料初审不等于录用，试打考核通过后才会开放工作台<view>当前为体验版，请使用测试资料</view></view></block></view>
+

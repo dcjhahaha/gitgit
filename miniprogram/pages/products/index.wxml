@@ -1,0 +1,6 @@
+<view class="hub-page"><view class="hub-heading">商品管理</view><view class="hub-subtitle">修改商品后，老板下次刷新页面即可看到</view><view class="hub-action" bindtap="add">＋ 新增商品</view>
+<view wx:if="{{loading}}" class="empty">正在读取商品…</view><view wx:elif="{{error}}" class="notice">{{error}}<view class="link" bindtap="refresh">重试</view></view>
+<view wx:elif="{{!items.length}}" class="hub-card"><view class="hub-card-title">还没有云端商品</view><view class="hub-subtitle">可以新增商品，也可以把原有三个示例项目导入后修改。</view><button class="secondary" bindtap="initialize" disabled="{{busy}}">导入现有示例商品</button></view>
+<view wx:for="{{items}}" wx:key="id" class="hub-card" data-id="{{item.id}}" bindtap="edit" hover-class="hub-pressed"><view class="product-admin-row"><view class="product-thumb"><product-poster product="{{item}}" size="{{120}}"/></view><view class="product-admin-copy"><view class="hub-card-title">{{item.name}}</view><view class="hub-subtitle">{{item.priceText==='—'?'待定价':item.priceText+' 币 / '+item.unit}} · {{item.active?'已上架':'未上架'}}</view><view class="hub-link">排序 {{item.sortOrder}} · 编辑 ›</view></view></view></view>
+<view wx:if="{{moreError}}" class="notice">{{moreError}}</view><button wx:if="{{hasMore}}" class="secondary" bindtap="more" disabled="{{loadingMore}}">{{moreError?'重试加载':'加载更多商品'}}</button>
+<view class="hub-note">下架不影响已有订单，历史订单保留原名称和价格。修改商品不代表充值支付已开通。</view></view>

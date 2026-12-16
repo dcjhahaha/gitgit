@@ -1,0 +1,7 @@
+.booking-modes { display: flex; gap: 12rpx; margin: 14rpx 0; }
+.booking-mode,.booking-worker { margin: 0; padding: 12rpx 16rpx; border: 1rpx solid #e4e6e9; border-radius: 12rpx; background: #fff; font-size: 26rpx; line-height: 1.45; color: #333844; }
+.booking-mode { flex: 1; }
+.booking-mode.selected,.booking-worker.selected { background: #fff0e6; border-color: #bd6745; color: #803919; font-weight: 650; }
+.booking-workers { display: grid; gap: 10rpx; margin-top: 12rpx; }
+.booking-worker { width: 100%; display: flex; justify-content: space-between; gap: 10rpx; text-align: left; }
+.booking-worker text:last-child { flex-shrink: 0; font-size: 23rpx; }

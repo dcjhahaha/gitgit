@@ -1,0 +1,13 @@
+@import "../../styles/tab-pages.wxss";
+.crew-profile { border: 1rpx solid #ecdfcb; background: #fffaf1; }
+.crew-profile-row { display: flex; align-items: center; gap: 20rpx; }
+.crew-avatar { width: 104rpx; height: 104rpx; border-radius: 24rpx; background: #f1e8da; flex-shrink: 0; }
+.crew-profile-copy { min-width: 0; flex: 1; }
+.crew-name { font-size: 34rpx; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.crew-category { margin-top: 4rpx; color: #695b4b; font-size: 23rpx; }
+.crew-status { display: inline-block; margin-top: 8rpx; padding: 3rpx 12rpx; color: #285e47; background: #e4efe5; border-radius: 7rpx; font-size: 21rpx; }
+.crew-status.paused { color: #685a47; background: #ece4d9; }
+.crew-actions { display: flex; gap: 12rpx; margin-top: 24rpx; }
+.crew-actions button { flex: 1; min-width: 0; margin: 0; padding: 15rpx 6rpx; border-radius: 12rpx; font-size: 25rpx; line-height: 1.4; font-weight: 600; }
+.crew-edit { border: 1rpx solid #d8c6ac; background: #fff; color: #6a4d2c; }
+.crew-work { background: #443221; color: #fffaf1; }

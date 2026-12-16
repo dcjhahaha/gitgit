@@ -1,0 +1,11 @@
+<view class="page"><view class="page-heading"><view class="title">我的订单</view><view class="muted small">查看预约进度与服务记录 · 下拉刷新</view></view>
+  <view class="tabs"><view wx:for="{{filters}}" wx:key="id" class="tab {{filter===item.id?'active':''}}" data-id="{{item.id}}" bindtap="select">{{item.name}}</view></view>
+  <view wx:if="{{loading}}" class="empty">正在加载订单…</view>
+  <view wx:elif="{{error}}" class="card empty"><view class="empty-title">暂时没能加载订单</view><view class="small">{{error}}</view><button class="secondary" bindtap="refresh">重新加载</button></view>
+  <view wx:elif="{{!items.length}}" class="card empty"><view class="empty-title">还没有相关订单</view><view class="small">挑一个喜欢的项目，开始你的下一局。</view><button class="secondary" bindtap="browse">去看看服务</button></view>
+  <block wx:else><view wx:for="{{items}}" wx:key="id" class="card order-card" data-id="{{item.id}}" bindtap="open"><view class="order-meta"><text class="tag {{item.pricing==='package'?'cool':''}}">{{item.pricing==='package'?'武官 · 保底':'文官 · 娱乐'}}</text><view style="flex:1"></view><text class="small link">{{item.statusLabel}}</text></view><view class="service-name">{{item.serviceName}}</view><view class="number">订单：{{item.displayOrderNo}}</view><view class="muted small">{{item.platform}} · {{item.pricing==='hour'?item.hours+' 小时':'1 单'}}</view><view class="muted small">{{item.date}} {{item.slot}}</view><view wx:if="{{item.confirmationDeadlineText}}" class="notice">确认截止：{{item.confirmationDeadlineText}}<view>到期未确认且未申请售后将自动完成</view></view><view class="order-foot"><view class="muted small">队友：{{item.playerName}}<text wx:if="{{item.assignmentMode==='designated'}}"> · 指定单</text></view><view><text class="price">{{item.coinText}} 币</text><text class="menu-arrow" style="margin-left:16rpx">›</text></view></view></view></block>
+  <view wx:if="{{moreError}}" class="notice">{{moreError}}</view>
+  <button wx:if="{{!loading && hasMore}}" class="secondary" bindtap="more" loading="{{loadingMore}}" disabled="{{loadingMore}}">{{moreError?'重试加载':'加载更多订单'}}</button>
+  <view wx:if="{{!loading && !error && items.length && !hasMore}}" class="footer-note">已显示当前分类全部订单</view>
+  <view class="footer-note">体验版暂未开通支付</view>
+</view>

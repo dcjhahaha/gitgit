@@ -1,0 +1,7 @@
+<view class="page"><view class="title">收款资料审核</view><view class="muted small">核对打手本人姓名、手机号与收款账户；审核不触发打款。</view>
+<view class="tabs"><view wx:for="{{filters}}" wx:key="id" class="tab {{status===item.id?'active':''}}" data-status="{{item.id}}" bindtap="select">{{item.name}}</view></view>
+<view wx:if="{{error}}" class="notice">{{error}}<view class="link" bindtap="refresh">刷新列表</view></view>
+<view wx:for="{{items}}" wx:key="id" class="card" data-id="{{item.id}}" bindtap="open"><view class="row"><view class="service-name">{{item.workerName}}</view><text class="link small">{{item.statusLabel}} ›</text></view><view class="muted small">联系手机号：{{item.phone}}</view><view class="small muted">更新于 {{item.updatedText}}</view></view>
+<view wx:if="{{loading}}" class="empty">正在加载…</view><view wx:elif="{{!items.length&&!error}}" class="empty">当前分类暂无资料</view>
+<button wx:if="{{hasMore}}" class="secondary" bindtap="more" loading="{{loadingMore}}" disabled="{{loading||loadingMore}}">加载更多</button>
+</view>

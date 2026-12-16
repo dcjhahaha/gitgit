@@ -1,0 +1,10 @@
+<view class="page">
+<view class="page-heading"><view class="title">我的钱包</view><view class="muted small">充值后使用{{currencyName}}购买俱乐部服务</view></view>
+<view class="wallet-card"><view class="row"><text>可用{{currencyName}}</text><text class="tag">尚未开通</text></view><view class="wallet-balance">—</view><view class="small muted">钱包尚未启用，当前没有可用余额数据。</view></view>
+<view class="tabs"><view class="tab {{tab==='recharge'?'active':''}}" data-tab="recharge" bindtap="tab">账户充值</view><view class="tab {{tab==='history'?'active':''}}" data-tab="history" bindtap="tab">收支明细</view></view>
+<block wx:if="{{tab==='recharge'}}"><view class="card"><view class="service-name">选择充值金额</view><view class="muted small">兑换比例：1 元 = {{rate}} {{currencyName}}</view><view class="recharge-options"><view wx:for="{{amounts}}" wx:key="*this" class="recharge-option {{selected===item?'selected':''}}" data-amount="{{item}}" bindtap="select"><view class="total">¥{{item}}</view><view class="small muted">{{item*rate}} {{currencyName}}</view></view></view><view class="divider"></view><view class="row"><text>预计获得</text><text class="coin-total">{{coinsText}} {{currencyName}}</text></view><view class="notice">充值前请确认：俱乐部币仅用于本俱乐部服务，与游戏内货币无关。取消订单与售后需人工审核，退款结果以审核处理为准，不会自动退款。</view><button class="primary" disabled>微信充值暂未开通</button><view class="footer-note">当前仅展示充值流程，不会发起支付或增加余额。</view></view>
+<view class="card"><view class="service-name">使用说明</view><view class="muted small">用于本俱乐部文官、武官服务，与游戏内货币无关。</view><view class="muted small" style="margin-top:12rpx">正式开通后，充值到账、消费扣款和退款返还均应在收支明细中展示。订单取消和售后均须人工审核，提交申请不会自动取消订单或退款。充值退款如有需要，请联系管理员人工处理。</view></view></block>
+<view wx:else class="card empty"><view class="empty-title">收支明细暂未开放</view><view class="small">钱包启用后，可在这里查看每笔充值、购买及退款。</view></view>
+<button class="secondary" bindtap="browse">返回服务商城</button>
+</view>
+

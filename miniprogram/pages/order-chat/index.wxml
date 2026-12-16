@@ -1,0 +1,26 @@
+<view class="chat-page">
+  <view class="chat-header">
+    <view class="chat-heading"><view>{{serviceName || '订单会话'}}</view><text bindtap="manualRefresh">刷新</text></view>
+    <view wx:if="{{counterpart || orderNo}}" class="small muted"><text wx:if="{{counterpart}}">{{counterpart}}</text><text wx:if="{{orderNo}}">{{counterpart?' · ':''}}单号 {{orderNo}}</text></view>
+    <view wx:if="{{viewer}}" class="chat-notice">{{viewer==='admin'?'管理员查看 · 聊天记录仅供订单处理':'俱乐部管理员可查看本订单的聊天记录。'}}</view>
+  </view>
+  <view wx:if="{{error}}" class="chat-error" bindtap="manualRefresh">{{error}} · 点此重试</view>
+  <scroll-view class="chat-scroll" scroll-y="{{true}}" scroll-into-view="{{anchor}}">
+    <view class="chat-log">
+      <button wx:if="{{hasMore}}" class="chat-older" bindtap="older" loading="{{moreLoading}}" disabled="{{moreLoading}}">{{moreError?'重试加载':'查看更早的聊天记录'}}</button>
+      <view wx:if="{{loading}}" class="empty">正在加载聊天记录…</view>
+      <view wx:elif="{{!items.length&&!error}}" class="empty">暂无聊天记录</view>
+      <view wx:for="{{items}}" wx:key="id" id="msg-{{item.sequence}}" class="chat-message {{item.mine?'mine':''}}">
+        <view class="chat-byline">{{item.author==='worker'?'打手':'老板'}}<text>{{item.timeText}}</text></view>
+        <text class="chat-bubble" user-select="{{true}}">{{item.text}}</text>
+      </view>
+      <view id="chat-bottom" class="chat-bottom"></view>
+    </view>
+  </scroll-view>
+  <view wx:if="{{newMessages}}" class="chat-new" bindtap="toLatest">有新消息 · 查看 ↓</view>
+  <form wx:if="{{canSend}}" class="chat-compose" bindsubmit="send">
+    <view wx:if="{{sendError}}" class="chat-send-error">{{sendError}}</view>
+    <view class="chat-compose-row"><input name="message" value="{{draft}}" bindinput="input" maxlength="500" placeholder="输入消息" adjust-position="{{true}}" disabled="{{sending}}"/><button class="chat-send" form-type="submit" loading="{{sending}}" disabled="{{sending}}">发送</button></view>
+  </form>
+  <view wx:elif="{{viewer&&viewer!=='admin'&&!error}}" class="chat-closed">订单已结束，聊天记录可继续查看。</view>
+</view>

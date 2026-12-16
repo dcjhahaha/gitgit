@@ -1,0 +1,44 @@
+<view class="page">
+  <form bindsubmit="submit">
+  <view class="title">{{admin?'收款资料审核':'我的收款资料'}}</view>
+  <view class="muted small">用于俱乐部人工核对与后续结算，提交不会发起收款或转账。</view>
+  <view wx:if="{{loading}}" class="empty">正在读取资料…</view>
+  <view wx:elif="{{error}}" class="notice">{{error}}<button class="secondary" bindtap="refresh">刷新资料</button></view>
+  <block wx:elif="{{ready}}">
+    <view class="card"><view class="row"><view class="service-name">{{record ? record.statusLabel : '尚未提交'}}</view><text class="link small" bindtap="refresh">刷新</text></view><view wx:if="{{record}}" class="small muted">打手：{{record.workerName}} · 更新于 {{record.updatedText}}</view><view wx:if="{{record.reviewReason}}" class="notice">审核说明：{{record.reviewReason}}</view><view class="small muted">修改姓名、手机号或收款码后，原审核结果失效，需重新审核。</view></view>
+    <view class="card">
+      <view class="field-label">本人真实姓名</view><input class="input" name="realName" value="{{realName}}" data-field="realName" bindinput="input" bindblur="input" disabled="{{admin||busy}}" maxlength="40" placeholder="与收款账户实名一致"/>
+      <view class="field-label">本人手机号</view><input class="input" name="phone" type="number" value="{{phone}}" data-field="phone" bindinput="input" bindblur="input" disabled="{{admin||busy}}" maxlength="24" placeholder="用于管理员联系核对（11 位）"/>
+      <view class="small muted payout-tip">手机号为自行填写，未接入短信验证；人工审核不等于支付平台实名认证。不需要上传身份证照片。</view>
+    </view>
+    <view class="card">
+      <view class="service-name">微信收款码</view>
+      <image wx:if="{{wechatLocal}}" class="code-preview" src="{{wechatLocal}}" mode="aspectFit" data-channel="wechat" bindtap="preview"/>
+      <view wx:elif="{{record.hasWechat && wechatMode!=='remove'}}" class="code-saved" data-channel="wechat" bindtap="preview">已保存私有收款码 · 点击查看</view>
+      <view wx:else class="muted small">{{wechatMode==='remove'?'提交后将移除微信收款码':'尚未上传'}}</view>
+      <block wx:if="{{!admin}}"><button class="secondary" data-channel="wechat" bindtap="choose" disabled="{{busy}}">选择 / 更换微信收款码</button><view wx:if="{{wechatLocal || record.hasWechat && wechatMode!=='remove'}}" class="remove-code" data-channel="wechat" bindtap="remove">移除微信收款码</view></block>
+    </view>
+    <view class="card">
+      <view class="service-name">支付宝收款码</view>
+      <image wx:if="{{alipayLocal}}" class="code-preview" src="{{alipayLocal}}" mode="aspectFit" data-channel="alipay" bindtap="preview"/>
+      <view wx:elif="{{record.hasAlipay && alipayMode!=='remove'}}" class="code-saved" data-channel="alipay" bindtap="preview">已保存私有收款码 · 点击查看</view>
+      <view wx:else class="muted small">{{alipayMode==='remove'?'提交后将移除支付宝收款码':'尚未上传'}}</view>
+      <block wx:if="{{!admin}}"><button class="secondary" data-channel="alipay" bindtap="choose" disabled="{{busy}}">选择 / 更换支付宝收款码</button><view wx:if="{{alipayLocal || record.hasAlipay && alipayMode!=='remove'}}" class="remove-code" data-channel="alipay" bindtap="remove">移除支付宝收款码</view></block>
+    </view>
+    <block wx:if="{{!admin}}">
+      <view class="notice">至少提交一种，可同时上传两种。请使用清晰的本人收款码，单张不超过 1 MB；请勿上传付款码或付款授权二维码。图片与表单点击提交后才保存。</view>
+      <checkbox-group name="consent" class="consent" bindchange="onConsentChange"><label><checkbox value="agree" checked="{{consent}}" disabled="{{busy}}" color="#c5a03c"/>我确认以上姓名、手机号和收款账户均为本人所有，同意仅本人及俱乐部管理员查看，用于人工核对与后续结算。</label></checkbox-group>
+      <view class="small muted">{{consent?'已勾选本人收款资料确认':'待勾选：请点击上方方框或确认文字'}}</view>
+      <view wx:if="{{formError}}" class="notice">{{formError}}</view>
+      <button class="primary" form-type="submit" disabled="{{busy}}" loading="{{busy}}">{{record?'更新资料并重新审核':'提交收款资料审核'}}</button>
+    </block>
+    <view wx:elif="{{record.status==='pending'}}" class="card">
+      <view class="service-name">人工核对</view><view class="small muted">逐一查看已提交的收款码，联系本人核对手机号、收款账户姓名；无法确认时请退回，勿仅凭填写内容通过。</view>
+      <textarea class="payout-reason" data-field="reason" bindinput="input" value="{{reason}}" disabled="{{busy}}" maxlength="200" placeholder="核对方式和结果 / 退回原因（5—200 字，不填写完整敏感信息）"/>
+      <checkbox-group class="consent" bindchange="onReviewCheckChange"><label><checkbox value="checked" checked="{{checked}}" disabled="{{busy}}"/>已人工核对本人姓名、手机号及全部已提交的收款账户</label></checkbox-group>
+      <button class="primary" data-decision="approved" bindtap="review" disabled="{{busy||!checked}}">审核通过（不打款）</button><button class="secondary" data-decision="rejected" bindtap="review" disabled="{{busy}}">退回补充资料</button>
+    </view>
+    <view class="footer-note">审核结果不代表已结算。提现、佣金计算和打款流水尚未开通。</view>
+  </block>
+  </form>
+</view>

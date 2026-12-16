@@ -1,0 +1,61 @@
+<view wx:if="{{loading}}" class="page empty">正在读取商品…</view>
+<view wx:elif="{{error}}" class="page">
+  <view class="card empty">
+    <view>{{error}}</view>
+    <button class="secondary" bindtap="refresh">重新读取商品</button>
+    <button class="secondary" bindtap="browse">返回首页</button>
+  </view>
+</view>
+<view wx:elif="{{service}}" class="detail-page">
+  <view class="detail-gallery"><product-poster product="{{service}}" size="{{536}}"/></view>
+
+  <view class="detail-sheet">
+    <view class="detail-summary">
+      <view class="detail-tags">
+        <text class="detail-kind">{{service.pricing==='hour'?'文官 · 包时娱乐':'武官 · 保底护航'}}</text>
+        <text wx:for="{{service.tags}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="detail-quote">
+        <text class="detail-price">{{service.priceText}}</text>
+        <text>{{currencyName}} / {{service.unit}}</text>
+      </view>
+      <view class="detail-name">{{service.name}}</view>
+      <view wx:if="{{service.subtitle}}" class="detail-subtitle">{{service.subtitle}}</view>
+      <view wx:if="{{service.soldOut}}" class="detail-stock">限购 · 库存不足</view>
+      <view wx:elif="{{service.pricing==='hour'}}" class="detail-duration">
+        <view><view class="detail-label">预约时长</view><view class="small muted">参考合计 {{totalText}} 币</view></view>
+        <view class="stepper">
+          <button class="secondary" aria-label="减少一小时" data-delta="-1" bindtap="changeHours" disabled="{{hours===1}}">−</button>
+          <text>{{hours}} 小时</text>
+          <button class="secondary" aria-label="增加一小时" data-delta="1" bindtap="changeHours" disabled="{{hours===4}}">＋</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="detail-section">
+      <view class="detail-label">服务内容</view>
+      <view class="detail-body">{{service.description}}</view>
+    </view>
+    <view class="detail-section">
+      <view class="detail-label">预约与售后</view>
+      <view class="detail-body detail-rules">
+        <text>预约时核对游戏平台、游戏昵称和游戏 ID，可选择指定打手。</text>
+        <text>请在订单页查看进度。客服审核完结后，24 小时内未确认且未申请售后，订单会自动完成。</text>
+        <text>需要取消或有服务争议时，可从订单详情提交申请，由客服处理。</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-dock">
+    <button class="detail-tool" open-type="contact">
+      <image src="/assets/profile/support.png" mode="aspectFit"/>
+      <text>客服</text>
+    </button>
+    <button class="detail-tool {{saved?'saved':''}}" bindtap="toggleFavorite" aria-label="{{saved?'取消收藏':'收藏商品'}}">
+      <text class="detail-heart" aria-hidden="true">{{saved?'♥':'♡'}}</text>
+      <text>{{saved?'已收藏':'收藏'}}</text>
+    </button>
+    <button wx:if="{{service.soldOut}}" class="detail-book" bindtap="alternatives">看其他服务</button>
+    <button wx:else class="detail-book" bindtap="book">测试预约 <text>不扣币</text></button>
+  </view>
+</view>

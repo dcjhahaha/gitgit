@@ -1,0 +1,13 @@
+<view class="poster {{copy.siye ? 'siye' : ''}}" style="width:{{size}}rpx;font-size:{{size / 10}}rpx" aria-label="{{copy.title}}">
+  <image wx:if="{{product.imageUrl && failedImage !== product.imageUrl}}" class="picture" src="{{product.imageUrl}}" data-url="{{product.imageUrl}}" binderror="imageFailed" mode="aspectFill" lazy-load="{{true}}"/>
+  <image wx:elif="{{screenshot}}" class="picture" src="{{screenshot}}" mode="aspectFit" lazy-load="{{true}}"/>
+  <block wx:else>
+    <text class="shop">{{copy.shop}}</text>
+    <view class="caption">
+      <view class="title {{copy.title.length > 8 ? 'long' : ''}}">{{copy.title}}</view>
+      <view class="spec">
+        <view wx:for="{{copy.lines}}" wx:key="*this">{{item}}</view>
+      </view>
+    </view>
+  </block>
+</view>

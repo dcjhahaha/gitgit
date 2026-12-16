@@ -1,0 +1,20 @@
+<view class="profile-page">
+  <view class="profile-top">
+    <view role="button" hover-class="profile-pressed" hover-stay-time="80" class="profile-settings" bindtap="settings" aria-label="设置"><image src="/assets/profile/settings.png"/></view>
+    <view class="profile-avatar" bindtap="editProfile"><image src="{{avatarUrl || '/assets/profile/avatar.png'}}" mode="aspectFill" binderror="avatarError"/></view>
+    <view class="profile-identity"><view class="profile-user"><view class="profile-name" bindtap="editProfile">{{displayName}}</view><view class="profile-account">{{accountLabel}}<text wx:if="{{role==='worker'}}" bindtap="editProfile"> · 编辑资料 ›</text></view></view><view role="button" hover-class="profile-pressed" hover-stay-time="80" class="profile-role" bindtap="switchRole"><text class="profile-switch">⇄</text>{{roleLabel}}</view></view>
+    <view wx:if="{{role==='worker'||role==='admin'}}" class="profile-work-entry" bindtap="desk">{{role==='admin'?'进入俱乐部总管理台':'进入打手抢单工作台'}}<text>进入 ›</text></view>
+  </view>
+  <view class="profile-content">
+    <view class="profile-panel profile-orders">
+      <view class="profile-order-heading"><view class="profile-ribbon">我的订单</view><view role="button" hover-class="profile-pressed" hover-stay-time="80" class="profile-all" data-filter="all" bindtap="openOrders">全部 <text>›</text></view></view>
+      <view class="profile-order-grid"><view role="button" hover-class="profile-pressed" hover-stay-time="80" wx:for="{{orderEntries}}" wx:key="label" class="profile-order-item" data-action="{{item.action}}" data-filter="{{item.filter}}" bindtap="orderEntry"><image src="/assets/profile/{{item.icon}}.png"/><text>{{item.label}}</text></view></view>
+      <view class="profile-wallet" bindtap="wallet"><view><text class="profile-wallet-title">我的钱包</text><text class="profile-wallet-note">1 元 = 1 俱乐部币</text></view><text>充值未开通 ›</text></view>
+    </view>
+    <view wx:if="{{error}}" class="profile-error"><text>{{error}}</text><text bindtap="refresh">重试 ›</text></view>
+    <button open-type="contact" hover-class="profile-pressed" hover-stay-time="80" class="profile-customer"><view class="profile-customer-subtitle">订单问题 · 售后协助</view><view class="profile-customer-title">联系客服<text>›</text></view><view class="profile-customer-state">进入小程序客服会话</view></button>
+    <view class="profile-panel profile-features"><view class="profile-section-title">更多功能</view><view class="profile-feature-grid"><view role="button" hover-class="profile-pressed" hover-stay-time="80" wx:for="{{features}}" wx:key="label" class="profile-feature {{item.hint?'profile-feature-planned':''}}" data-action="{{item.action}}" data-label="{{item.label}}" bindtap="feature"><image src="/assets/profile/{{item.icon}}.png"/><text class="profile-feature-label">{{item.label}}</text><text wx:if="{{item.hint}}" class="profile-feature-hint">{{item.hint}}</text></view></view></view>
+    <view class="profile-panel profile-brand" bindtap="browse"><view class="profile-brand-name">三角洲俱乐部</view><view>文官陪你玩 · 武官陪你打</view><view class="profile-brand-note">独立玩家俱乐部 · 非游戏官方产品</view></view>
+  </view>
+</view>
+

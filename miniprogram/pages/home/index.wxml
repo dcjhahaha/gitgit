@@ -1,0 +1,76 @@
+<view class="storefront">
+  <view class="store-hero">
+    <image class="store-hero-image" src="/assets/home-terminal.jpg" mode="aspectFill"/>
+    <view class="store-hero-shade"></view>
+    <view class="store-hero-body">
+      <view class="store-hero-name"><text></text>{{clubName}}</view>
+      <view class="store-hero-title">三角洲行动</view>
+      <view class="store-hero-desc">文官娱乐 · 武官保底</view>
+      <view role="button" class="store-hero-cta" bindtap="browse" hover-class="store-pressed">逛服务商城 <text>↘</text></view>
+    </view>
+  </view>
+
+  <view role="button" class="store-notice" data-filter="all" bindtap="openOrders" hover-class="store-pressed">
+    <text class="store-notice-label">订单售后</text><text class="store-notice-copy">打开订单，选择需要客服跟进的服务</text><text class="store-notice-arrow">›</text>
+  </view>
+
+  <view class="store-shortcuts">
+    <button open-type="contact" class="store-shortcut" hover-class="store-pressed"><view class="store-shortcut-icon"><image src="/assets/profile/support.png" mode="aspectFit"/></view><text>在线客服</text></button>
+    <view role="button" class="store-shortcut" bindtap="crew" hover-class="store-pressed"><view class="store-shortcut-icon"><image src="/assets/profile/recruit.png" mode="aspectFit"/></view><text>考核入驻</text></view>
+    <view role="button" class="store-shortcut" bindtap="benefits" hover-class="store-pressed"><view class="store-shortcut-icon"><image src="/assets/profile/member.png" mode="aspectFit"/></view><text>老板权益</text></view>
+    <view role="button" class="store-shortcut" bindtap="openOrders" hover-class="store-pressed"><view class="store-shortcut-icon"><image src="/assets/profile/tickets.png" mode="aspectFit"/></view><text>我的订单</text></view>
+  </view>
+
+  <view class="store-entrances">
+    <view wx:for="{{mainStores}}" wx:key="value" class="store-entrance" role="button" data-store="{{item.value}}" bindtap="enterStore" hover-class="store-pressed">
+      <text>{{item.label}}</text><text aria-hidden="true">↗</text>
+    </view>
+  </view>
+
+  <view class="store-section-heading"><view>超值爆款</view><text>少羽的SY电竞</text></view>
+  <view class="store-highlights">
+    <view wx:for="{{highlights}}" wx:key="productId" role="button" class="store-pick {{item.tone}}" data-id="{{item.product.id}}" data-store="{{item.storeTag}}" bindtap="openHighlight" hover-class="store-pressed">
+      <view class="store-pick-copy">
+        <view class="store-pick-label">{{item.title}}</view>
+        <view class="store-pick-name">{{item.product.name || item.caption}}</view>
+        <view class="store-pick-action">{{item.product ? item.product.coinText + ' 币' : '查看专区'}} <text>›</text></view>
+      </view>
+      <product-poster wx:if="{{item.product}}" product="{{item.product}}" size="{{112}}"/>
+    </view>
+  </view>
+
+  <view id="services" class="store-section-heading store-catalog-heading"><view>{{storeTag || '服务商城'}}</view><text>价格单位 · 俱乐部币</text></view>
+  <view class="store-filters">
+    <view wx:for="{{stores}}" wx:key="value" role="button" data-store="{{item.value}}" bindtap="selectStore" class="store-filter {{storeTag===item.value?'selected':''}}">{{item.label}}</view>
+  </view>
+  <view wx:if="{{storeTag}}" class="store-groupbar">
+    <scroll-view class="store-group-scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+      <view class="store-group-list">
+        <view role="button" class="store-group {{!group?'active':''}}" data-group="" bindtap="selectGroup">全部</view>
+        <view wx:for="{{groups}}" wx:key="*this" role="button" class="store-group {{group===item?'active':''}}" data-group="{{item}}" bindtap="selectGroup">{{item}}</view>
+      </view>
+    </scroll-view>
+    <view role="button" class="store-filter-action" bindtap="openFilters">{{category==='全部'?'筛选':category}}</view>
+  </view>
+  <view wx:if="{{!storeTag}}" class="store-filters">
+    <view wx:for="{{categoryTabs}}" wx:key="value" role="button" data-category="{{item.value}}" bindtap="selectCategory" class="store-filter {{category===item.value?'selected':''}}">{{item.label}}</view>
+  </view>
+  <view wx:if="{{loading}}" class="store-state">正在加载商品…</view>
+  <view wx:elif="{{error}}" class="store-state"><view>{{error}}</view><text class="store-retry" bindtap="refresh">重新加载 ›</text></view>
+  <view wx:elif="{{!visibleServices.length}}" class="store-state">{{hasMore?'本页暂无匹配商品，可继续加载':'当前分类暂无上架商品'}}</view>
+  <view wx:else class="store-grid">
+    <view wx:for="{{visibleServices}}" wx:key="id" role="button" class="store-product" data-id="{{item.id}}" bindtap="book" hover-class="store-pressed">
+      <product-poster product="{{item}}" size="{{228}}"/>
+      <view class="store-product-body">
+        <view class="store-product-title">{{item.name}}</view>
+        <view class="store-product-desc">{{item.subtitle || item.description}}</view>
+        <view wx:if="{{item.soldOut}}" class="store-retry">限购 · 库存不足</view><view class="store-price"><text wx:if="{{item.soldOut}}">实付</text><text>{{item.coinText}}</text><text class="store-unit">币/{{item.unit}}</text></view>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{refreshError}}" class="notice link" bindtap="refresh">暂未同步最新商品，点此重试 ›</view>
+  <view wx:if="{{moreError}}" class="notice">{{moreError}}</view>
+  <button wx:if="{{hasMore}}" class="secondary store-more" bindtap="more" loading="{{loadingMore}}" disabled="{{loadingMore||refreshing}}">{{moreError?'重试加载':'查看更多商品'}}</button>
+  <view class="store-footer">当前仅支持预约 · 充值购买暂未开通</view>
+  <button wx:if="{{showContact}}" open-type="contact" class="store-contact">在线客服</button>
+</view>

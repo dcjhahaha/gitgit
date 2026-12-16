@@ -1,0 +1,26 @@
+page { background: #f6f6f8; }
+.hall-page { padding-bottom: calc(40rpx + env(safe-area-inset-bottom)); }
+.hall-top { padding: 28rpx 28rpx 24rpx; background: linear-gradient(120deg,#fff0c4,#faf6eb); }
+.hall-eyebrow { color: #938363; font-size: 22rpx; }
+.hall-heading { display: flex; align-items: center; justify-content: space-between; margin: 18rpx 0 28rpx; }
+.hall-title { font-size: 44rpx; font-weight: 700; color: #383128; }
+.hall-subtitle { font-size: 24rpx; color: #8b7b60; margin-top: 8rpx; }
+.hall-symbol { width: 88rpx; height: 88rpx; border: 2rpx solid #e7cc91; border-radius: 26rpx; text-align: center; line-height: 84rpx; color: #b39350; font-size: 44rpx; transform: rotate(8deg); margin-right: 10rpx; }
+.hall-tabs { display: flex; padding: 8rpx; gap: 8rpx; border-radius: 20rpx; background: #ede7d9; }
+button.hall-tab { width: 0; flex: 1; min-width: 0; margin: 0; padding: 20rpx 0; line-height: 1.4; font-size: 25rpx; font-weight: 500; border-radius: 14rpx; background: transparent; color: #887b63; }
+button.hall-tab.selected { background: #fff; color: #383128; font-weight: 700; box-shadow: 0 4rpx 12rpx #d7cdb84d; }
+.hall-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12rpx; padding-top: 26rpx; }
+.hall-count { font-size: 26rpx; font-weight: 600; }
+.hall-count text { font-size: 23rpx; font-weight: 400; color: #8c7b5e; }
+.hall-updated { font-size: 21rpx; color: #9a8c75; margin-top: 6rpx; }
+button.hall-refresh { width: 190rpx; flex-shrink: 0; padding: 16rpx 8rpx; margin: 0; border-radius: 30rpx; font-size: 23rpx; line-height: 1.4; background: #fff; color: #665432; }
+.hall-content { padding: 0 28rpx; }
+.hall-content button.primary,.hall-content button.secondary { width: 100%; }
+.hall-content button.primary { background: #efd17b; color: #493c23; }
+.hall-status { color: #6d947d; font-size: 23rpx; }
+.hall-schedule { padding: 20rpx; margin: 22rpx 0 16rpx; border-radius: 14rpx; background: #faf8f3; font-size: 26rpx; font-weight: 500; }
+.hall-schedule-label { color: #9c8b69; font-size: 21rpx; font-weight: 400; margin-bottom: 6rpx; }
+.hall-created { color: #92959c; font-size: 21rpx; }
+.hall-note { margin-top: 16rpx; font-size: 24rpx; color: #727883; word-break: break-all; }
+.hall-empty-mark { width: 80rpx; height: 80rpx; line-height: 80rpx; margin: 0 auto 22rpx; border-radius: 24rpx; background: #faf3df; color: #c6a968; font-size: 34rpx; }
+.hall-content .link { color: #a08036; }

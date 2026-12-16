@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "接单大厅",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#faf6eb",
+  "backgroundTextStyle": "dark",
+  "onReachBottomDistance": 120
+}

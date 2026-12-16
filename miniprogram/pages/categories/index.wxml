@@ -1,0 +1,46 @@
+<view class="catalog-page">
+  <view class="catalog-header">
+    <view class="catalog-header-row">
+      <text class="catalog-heading">选择店铺</text>
+      <button class="catalog-join" bindtap="join">考核入驻 <text>›</text></button>
+    </view>
+    <view class="catalog-stores">
+      <button wx:for="{{stores}}" wx:key="label" class="catalog-store {{storeTag===item.tag?'selected':''}}" data-store="{{item.tag}}" bindtap="selectStore">{{item.label}}</button>
+    </view>
+  </view>
+
+  <view class="category-layout">
+    <scroll-view class="category-sidebar" scroll-y="{{true}}">
+      <block wx:if="{{storeTag}}">
+        <button class="category-option {{!group?'selected':''}}" data-group="" bindtap="selectGroup">全部</button>
+        <button wx:for="{{groups}}" wx:key="*this" class="category-option {{group===item?'selected':''}}" data-group="{{item}}" bindtap="selectGroup">{{item}}</button>
+      </block>
+      <block wx:else>
+        <button wx:for="{{serviceTypes}}" wx:key="value" class="category-option {{category===item.value?'selected':''}}" data-category="{{item.value}}" bindtap="selectCategory">{{item.label}}</button>
+      </block>
+    </scroll-view>
+
+    <scroll-view class="category-products" scroll-y="{{true}}" lower-threshold="120" bindscrolltolower="loadOnScroll" scroll-into-view="catalog-start-{{listVersion}}" refresher-enabled="{{true}}" refresher-triggered="{{pullRefreshing}}" bindrefresherrefresh="refreshList">
+      <view id="catalog-start-{{listVersion}}" class="catalog-scroll-anchor"></view>
+      <view wx:if="{{loading}}" class="category-state">正在加载商品…</view>
+      <view wx:elif="{{error}}" class="category-state"><text>{{error}}</text><button class="category-retry" bindtap="refresh">重新加载</button></view>
+      <block wx:else>
+        <view wx:if="{{refreshError}}" class="category-state"><text>商品暂未更新</text><button class="category-retry" bindtap="refresh">重试</button></view>
+        <view wx:if="{{!visibleServices.length&&!hasMore&&!moreError}}" class="category-state">当前分类暂无上架商品</view>
+        <view wx:for="{{visibleServices}}" wx:key="id" class="category-product" data-id="{{item.id}}" bindtap="open" hover-class="category-pressed">
+          <view class="category-thumbnail"><product-poster product="{{item}}" size="{{132}}"/></view>
+          <view class="category-product-info">
+            <view class="category-product-title">{{item.name}}</view>
+            <view class="category-product-description">{{item.subtitle || item.description}}</view>
+            <view class="category-price-row">
+              <view class="category-price"><text>{{item.coinText}}</text><text class="category-unit"> 币 / {{item.unit}}</text></view>
+              <text wx:if="{{item.soldOut}}" class="category-stock">库存不足</text>
+            </view>
+          </view>
+        </view>
+        <view wx:if="{{moreError}}" class="category-state">{{moreError}}</view>
+        <button wx:if="{{hasMore}}" class="category-retry category-more" bindtap="more" disabled="{{loadingMore||refreshing}}">{{loadingMore?'正在加载…':moreError?'重试加载':'查看更多商品'}}</button>
+      </block>
+    </scroll-view>
+  </view>
+</view>

@@ -1,0 +1,40 @@
+<view class="page">
+  <block wx:if="{{!manage}}">
+    <view wx:if="{{walletError}}" class="notice">{{walletError}}<view class="link" bindtap="refresh">重试余额</view></view>
+    <view wx:if="{{wallet}}" class="card">
+      <view class="muted small">可提现余额（元）</view><view class="price">{{wallet.availableText}}</view>
+      <view class="stats"><view class="stat">审核及待打款<view>{{wallet.frozenText}} 元</view></view><view class="stat">累计入账<view>{{wallet.earnedText}} 元</view></view><view class="stat">已打款<view>{{wallet.paidText}} 元</view></view></view>
+      <view class="muted small">实收订单完成后，扣除 {{wallet.commissionPercent}}% 服务费再入账。测试预约只显示预计到手。</view>
+    </view>
+    <view wx:if="{{wallet&&wallet.available>0 || retrySubmit}}" class="card">
+      <view class="service-name">申请提现</view>
+      <view wx:if="{{retrySubmit}}" class="muted small">上次申请结果待确认。确认后可继续申请。</view>
+      <input type="digit" class="input" value="{{amount}}" bindinput="amountInput" placeholder="输入提现金额（元）" disabled="{{busy||retrySubmit}}"/>
+      <view class="tabs"><view wx:for="{{channels}}" wx:key="id" class="tab {{item.id===channel?'active':''}}" data-id="{{item.id}}" bindtap="selectChannel">{{item.label}}</view></view>
+      <view wx:if="{{!channels.length&&!retrySubmit}}" class="notice link" bindtap="profile">请先提交收款资料并通过审核 ›</view>
+      <button class="primary" bindtap="submit" disabled="{{busy||loading||walletError||!channel&&!retrySubmit}}" loading="{{busy}}">{{retrySubmit?'确认上一次申请':'提交提现审核'}}</button>
+    </view>
+    <view class="link small" bindtap="profile">查看与编辑收款资料 ›</view>
+  </block>
+  <view class="tabs"><view wx:for="{{tabs}}" wx:key="id" class="tab {{tab===item.id?'active':''}}" data-id="{{item.id}}" bindtap="select">{{item.label}}</view></view>
+  <view wx:if="{{error}}" class="notice">{{error}}<view class="link" bindtap="refresh">重新加载</view></view>
+  <view wx:if="{{loading}}" class="empty">正在加载…</view>
+  <view wx:elif="{{!error&&!rows.length}}" class="empty">暂无记录</view>
+  <view wx:for="{{rows}}" wx:key="id" class="card">
+    <view class="row"><view class="service-name">{{tab==='income'?item.serviceName:manage?item.workerName:item.channelLabel+'提现'}}</view><text class="price">{{item.amountText}} 元</text></view>
+    <view class="muted small">{{item.at}}<text wx:if="{{item.statusLabel}}"> · {{item.statusLabel}}</text><text wx:if="{{manage}}"> · {{item.channelLabel}}</text></view>
+    <view wx:if="{{tab==='income'}}" class="muted small">订单 {{item.orderNo}} · 实收 {{item.grossText}} 元 · 抽成 {{item.feeText}} 元</view>
+    <view wx:if="{{item.reviewNote}}" class="muted small">{{item.reviewNote}}</view><view wx:if="{{item.receipt}}" class="muted small">打款流水 <text selectable="{{true}}">{{item.receipt}}</text></view>
+    <block wx:if="{{manage}}">
+      <button wx:if="{{item.status==='pending'}}" class="primary" data-id="{{item.id}}" data-action="approve" bindtap="review" disabled="{{busy}}">通过审核</button>
+      <button wx:if="{{item.status==='approved'}}" class="primary" data-id="{{item.id}}" data-action="claim" bindtap="review" disabled="{{busy}}">领取打款</button>
+      <button wx:if="{{item.status==='pending'||item.status==='approved'}}" class="secondary" data-id="{{item.id}}" data-action="reject" bindtap="review" disabled="{{busy}}">驳回并退回余额</button>
+      <block wx:if="{{item.status==='paying'&&item.canPay}}">
+        <button class="secondary" data-id="{{item.id}}" bindtap="showCode" disabled="{{busy}}">查看已审核的收款码</button>
+        <button class="primary" data-id="{{item.id}}" data-action="paid" bindtap="review" disabled="{{busy}}">登记已打款</button>
+        <button class="secondary" data-id="{{item.id}}" data-action="release" bindtap="review" disabled="{{busy}}">尚未打款 · 退回待打款</button>
+      </block>
+    </block>
+  </view>
+  <button wx:if="{{hasMore}}" class="secondary" bindtap="more" disabled="{{loadingMore||busy}}">加载更多</button>
+</view>

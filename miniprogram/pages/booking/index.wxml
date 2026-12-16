@@ -1,0 +1,39 @@
+<view wx:if="{{loading}}" class="page empty">正在确认商品报价…</view><view wx:elif="{{error}}" class="page notice">{{error}}<button class="secondary" bindtap="refresh">重新读取商品</button></view>
+<view wx:elif="{{service.soldOut}}" class="page"><view class="card"><view class="title">{{service.name}}</view><view>实付价 {{service.priceText}} {{currencyName}} / {{service.unit}}</view><button class="primary" disabled>库存不足</button></view></view>
+<form class="page" wx:elif="{{service}}" bindsubmit="submit">
+  <view class="page-heading"><view class="title">测试预约</view><view class="muted small">填写服务时间和游戏信息。</view></view>
+  <view class="card service-card"><view class="service-top"><product-poster product="{{service}}" size="{{124}}"/><view class="service-copy"><view class="service-name">{{service.name}}</view><view><text class="price">{{service.priceText}}</text><text class="price-unit">{{currencyName}} / {{service.unit}}</text></view></view></view><view class="divider"></view><view class="muted small">{{service.description}}</view></view>
+  <view class="form-section"><view class="form-section-title">预约安排</view>
+    <view class="field-label">游戏端</view><picker range="{{platforms}}" bindchange="platformChange"><view class="picker row"><text>{{platform}}</text><text class="menu-arrow">⌄</text></view></picker>
+    <view class="field-label">预约日期</view><picker mode="date" start="{{today}}" value="{{date}}" bindchange="dateChange"><view class="picker row"><text>{{date || '请选择日期'}}</text><text class="menu-arrow">⌄</text></view></picker>
+    <view class="field-label">希望开始的时间段</view><picker range="{{slots}}" bindchange="slotChange"><view class="picker row"><text>{{slot || '请选择时间段'}}</text><text class="menu-arrow">⌄</text></view></picker>
+    <view wx:if="{{service.pricing==='hour'}}" class="form-row"><view class="field-label">预约时长</view><view class="stepper"><button class="secondary" data-delta="-1" bindtap="changeHours" disabled="{{hours===1}}">−</button><text>{{hours}} 小时</text><button class="secondary" data-delta="1" bindtap="changeHours" disabled="{{hours===4}}">＋</button></view></view>
+  </view>
+  <view class="form-section">
+    <view class="form-section-title">打手安排</view>
+    <view class="booking-modes">
+      <button class="booking-mode {{!designate?'selected':''}}" data-mode="any" bindtap="chooseMode" disabled="{{submitting}}">不指定</button>
+      <button class="booking-mode {{designate?'selected':''}}" data-mode="designate" bindtap="chooseMode" disabled="{{submitting}}">指定打手</button>
+    </view>
+    <view wx:if="{{!designate}}" class="small muted">提交后进入抢单大厅。</view>
+    <block wx:else>
+      <view class="small muted">{{preferredWorker ? '已选 '+preferredWorker.name : '请选择一位打手'}} · 提交时确认所选时段</view>
+      <view class="booking-workers" wx:if="{{workerOptions.length}}">
+        <button wx:for="{{workerOptions}}" wx:key="id" class="booking-worker {{preferredWorker.id===item.id?'selected':''}}" data-id="{{item.id}}" bindtap="chooseWorker" disabled="{{submitting}}">
+          <text>{{item.name}}</text><text>{{item.category}}</text>
+        </button>
+      </view>
+      <view wx:if="{{workerError}}" class="small muted">{{workerError}}</view>
+      <button wx:if="{{workerMore}}" class="secondary" bindtap="moreWorkers" disabled="{{workerLoading||submitting}}" loading="{{workerLoading}}">{{workerError?'重试加载':workerLoading?'加载打手…':'查看更多打手'}}</button>
+      <view wx:elif="{{!workerOptions.length}}" class="small muted">目前没有可指定的打手，可切回「不指定」。</view>
+    </block>
+  </view>
+  <view class="form-section"><view class="form-section-title">游戏信息</view>
+    <view class="field-label">游戏昵称</view><input class="input" name="nickname" value="{{nickname}}" placeholder="请输入游戏内昵称" maxlength="24" data-field="nickname" bindinput="input"/>
+    <view class="field-label">游戏 ID <text class="muted small">（必填）</text></view><input class="input" name="gameId" value="{{gameId}}" placeholder="请复制粘贴游戏个人资料中的 ID" maxlength="64" data-field="gameId" bindinput="input"/><view class="muted small">用于打手添加好友、核对角色，请填写游戏 ID，不是游戏昵称。</view>
+    <view class="field-label">需求备注 <text class="muted small">（选填）</text></view><textarea name="note" value="{{note}}" placeholder="地图、目标、组队人数，或其他需要沟通的事项" maxlength="200" data-field="note" bindinput="input"/>
+  </view>
+  <view class="notice">请准确填写预约时间。武官服务的具体目标与验收方式以双方确认内容为准。打手上传完结凭证，经客服审核通过后，24 小时内未确认且未申请售后将自动完成。当前为体验版，请使用测试信息。</view>
+  <checkbox-group name="consent" class="consent" bindchange="consentChange"><label><checkbox value="agree" checked="{{consent}}" color="#df542f"/>我同意提交以上信息用于预约服务，并知悉当前仅提交预约、不收取费用。</label></checkbox-group>
+  <view class="form-summary"><view class="row"><view>参考币价</view><text class="price">{{totalText}} {{currencyName}}</text></view><button class="primary" form-type="submit" loading="{{submitting}}" disabled="{{submitting||(designate&&!preferredWorker)}}">提交测试预约（不扣币）</button><view wx:if="{{preferredWorker}}" class="footer-note" style="margin-top:14rpx">提交后由 {{preferredWorker.name}} 确认开工</view></view>
+</form>

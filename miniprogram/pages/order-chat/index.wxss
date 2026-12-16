@@ -1,0 +1,23 @@
+page { background: #f6f6f8; height: 100%; }
+.chat-page { height: 100%; display: flex; flex-direction: column; }
+.chat-header { background: #fff; padding: 24rpx 28rpx 18rpx; }
+.chat-heading { display: flex; align-items: center; justify-content: space-between; gap: 16rpx; font-size: 32rpx; font-weight: 700; }
+.chat-heading text { color: #826320; font-size: 25rpx; font-weight: 500; flex-shrink: 0; padding: 10rpx 0 10rpx 16rpx; }
+.chat-notice { margin-top: 10rpx; color: #786235; font-size: 22rpx; }
+.chat-scroll { height: 0; min-height: 0; flex: 1; }
+.chat-log { padding: 14rpx 26rpx; }
+.chat-message { display: flex; flex-direction: column; align-items: flex-start; padding: 10rpx 0; }
+.chat-message.mine { align-items: flex-end; }
+.chat-byline { font-size: 22rpx; color: #666973; margin-bottom: 8rpx; }
+.chat-byline text { margin-left: 12rpx; font-size: 20rpx; }
+.chat-bubble { max-width: 86%; background: white; padding: 16rpx 20rpx; border-radius: 16rpx; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mine .chat-bubble { background: #fce9a7; }
+.chat-bottom { height: 2rpx; }
+.chat-error,.chat-new,.chat-closed { background: #fff5da; color: #765b1a; text-align: center; padding: 14rpx 20rpx; font-size: 23rpx; }
+.chat-compose { background: #fff; padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom)); }
+.chat-compose-row { display: flex; align-items: center; gap: 14rpx; }
+.chat-compose input { height: 74rpx; flex: 1; min-width: 0; padding: 0 18rpx; border-radius: 14rpx; background: #f3f3f6; }
+.chat-compose-row > button.chat-send { margin: 0; width: 116rpx; height: 74rpx; padding: 0; line-height: 74rpx; border-radius: 14rpx; font-size: 25rpx; flex-shrink: 0; background: #f4cd60; color: #4c3a16; }
+.chat-log > button.chat-older { width: auto; max-width: 100%; font-size: 22rpx; margin: 0 auto 12rpx; background: transparent; color: #826320; }
+.chat-send-error { color: #a33e25; font-size: 23rpx; margin-bottom: 10rpx; }
+.chat-closed { padding-bottom: calc(14rpx + env(safe-area-inset-bottom)); }

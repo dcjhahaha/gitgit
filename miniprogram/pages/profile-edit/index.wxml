@@ -1,0 +1,16 @@
+<view class="page"><view class="title">编辑打手资料</view><view class="muted small">设置你的头像和展示昵称</view>
+<view wx:if="{{loading}}" class="empty">正在读取资料…</view>
+<block wx:else>
+  <view wx:if="{{error}}" class="notice">{{error}}<view wx:if="{{!busy}}" class="link" bindtap="refresh">重新读取已保存资料</view></view>
+  <block wx:if="{{ready}}">
+    <view class="card profile-editor"><image class="avatar" src="{{avatarLocal || (avatarMode!=='remove' && avatarUrl) || '/assets/profile/avatar.png'}}" mode="aspectFill" binderror="imageError"/>
+      <button class="secondary" bindtap="choose" disabled="{{busy}}">选择 / 更换头像</button>
+      <view wx:if="{{avatarLocal || hasAvatar && avatarMode!=='remove'}}" class="remove-avatar" bindtap="remove">恢复默认头像</view>
+      <view wx:if="{{avatarUnavailable && !avatarLocal && avatarMode!=='remove'}}" class="small muted">已保存的头像暂时无法显示，刷新可重试。</view>
+      <view class="small muted">自动压缩头像，选择后点击下方保存生效。</view>
+    </view>
+    <view class="card"><view class="field-label">展示昵称</view><input class="input" type="nickname" value="{{name}}" bindinput="input" maxlength="24" disabled="{{busy}}" placeholder="1—24 字"/><view class="small muted">用于工作台、排行榜和新接订单中的打手名称。此处不修改收款资料中的真实姓名。</view></view>
+    <view wx:if="{{progress}}" class="notice">{{progress}}</view><button class="primary" bindtap="save" loading="{{busy}}" disabled="{{busy}}">保存资料</button>
+    <view class="footer-note">历史订单中的接单名称保留，方便核对服务记录。</view>
+  </block>
+</block></view>

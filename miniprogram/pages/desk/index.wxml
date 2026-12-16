@@ -1,0 +1,52 @@
+<view class="desk-page">
+  <view wx:if="{{loading}}" class="empty">正在加载打手工作台…</view>
+  <view wx:elif="{{error}}" class="card empty"><view class="empty-title">暂时无法加载工作台</view><view class="small">{{error}}</view><button class="primary" bindtap="refresh">重新加载</button><button class="secondary" bindtap="customer">返回俱乐部</button></view>
+  <block wx:else>
+    <view class="desk-header">
+      <view class="desk-header-top"><text>三角洲俱乐部</text><text class="desk-switch" bindtap="customer">切换老板端 ⇄</text></view>
+      <view class="desk-identity">
+        <image class="desk-avatar" src="{{avatarUrl || '/assets/profile/avatar.png'}}" mode="aspectFill" bindtap="editProfile" binderror="avatarError"/>
+        <view class="desk-user"><view class="desk-name">{{displayName}}</view><view class="desk-account">{{workerCategory || '俱乐部打手'}}</view></view>
+        <button class="desk-edit" bindtap="editProfile" disabled="{{busy||confirming}}">编辑资料</button>
+      </view>
+      <view class="desk-online"><text class="desk-dot {{!acceptingOrders?'paused':''}}"></text>{{acceptingOrders?'接单权限已开通，准备好就出发':'已暂停接新单，现有任务可继续处理'}}</view>
+    </view>
+    <view class="desk-content">
+    <view class="desk-panel desk-hall">
+      <view class="desk-panel-heading"><text class="desk-ribbon">接单大厅</text><text class="desk-all" data-category="all" bindtap="openHall">全部 {{metrics.pool || 0}} 单 ›</text></view>
+      <view class="desk-stats">
+        <view class="desk-stat" data-id="serving" bindtap="select"><view class="desk-number">{{metrics.serving || 0}}</view><text>服务中</text></view>
+        <view class="desk-stat" data-id="completion_review" bindtap="select"><view class="desk-number">{{metrics.completion_review || 0}}</view><text>完结审核</text></view>
+        <view class="desk-stat" data-id="review" bindtap="select"><view class="desk-number">{{metrics.review || 0}}</view><text>老板确认</text></view>
+        <view class="desk-stat" data-id="history" bindtap="select"><view class="desk-number">{{metrics.completed || 0}}</view><text>已完成</text></view>
+      </view>
+      <view class="desk-zone" data-category="wen" bindtap="openHall" hover-class="desk-pressed"><view class="desk-zone-icon wen">文</view><view class="desk-zone-copy"><view>文官专区</view><text>包时娱乐 · 轻松组队</text></view><text class="desk-zone-count">{{metrics.poolWen === undefined ? '—' : metrics.poolWen}} 单</text><text class="desk-chevron">›</text></view>
+      <view class="desk-zone" data-category="wu" bindtap="openHall" hover-class="desk-pressed"><view class="desk-zone-icon wu">武</view><view class="desk-zone-copy"><view>武官专区</view><text>保底护航 · 配合行动</text></view><text class="desk-zone-count">{{metrics.poolWu === undefined ? '—' : metrics.poolWu}} 单</text><text class="desk-chevron">›</text></view>
+    </view>
+    <view class="desk-panel desk-features"><view class="desk-section-title">更多功能</view><view class="desk-feature-grid"><block wx:for="{{features}}" wx:key="label"><button wx:if="{{item.action==='support'}}" open-type="contact" class="desk-feature desk-contact" hover-class="desk-pressed" disabled="{{busy||confirming}}"><image src="/assets/profile/{{item.icon}}.png" mode="aspectFit"/><text>{{item.label}}</text></button><view wx:else class="desk-feature" data-action="{{item.action}}" data-label="{{item.label}}" bindtap="feature" hover-class="desk-pressed"><image src="/assets/profile/{{item.icon}}.png" mode="aspectFit"/><text>{{item.label}}</text><text wx:if="{{item.hint}}" class="desk-feature-hint">{{item.hint}}</text></view></block></view></view>
+    <view class="desk-panel desk-funds"><view class="desk-panel-heading"><view class="desk-section-title">打手钱包</view><text class="desk-all" bindtap="wallet">查看余额与提现 ›</text></view><view class="desk-funds-note">实收订单完成后自动入账，提现需审核。</view></view>
+    <view id="desk-tasks" class="desk-task-area">
+    <view wx:if="{{!acceptingOrders}}" class="notice">已暂停接新单，现有任务仍可正常开工和提交完成。</view><view wx:if="{{metrics.completion_review}}" class="notice link" data-id="completion_review" bindtap="select">{{metrics.completion_review}} 笔订单等待客服完结审核 ›</view><view wx:if="{{metrics.assigned}}" class="notice link" data-id="assigned" bindtap="select">有 {{metrics.assigned}} 笔订单等待开工，点击查看 ›</view>
+    <view class="section-heading"><view class="section">我的任务</view><text class="link small" bindtap="refresh">刷新</text></view>
+    <view class="tabs"><view wx:for="{{filters}}" wx:key="id" class="tab {{filter===item.id?'active':''}}" data-id="{{item.id}}" bindtap="select">{{item.name}}</view></view>
+    <view wx:if="{{!items.length}}" class="card empty"><view class="empty-title">当前分类暂无订单</view><view class="small">从上方文官、武官专区进入接单大厅，抢到订单后会进入服务中。</view></view>
+    <view wx:for="{{items}}" wx:key="id" class="card order-card">
+      <view class="row"><text class="tag {{item.pricing==='package'?'cool':''}}">{{item.pricing==='package'?'武官 · 保底':'文官 · 娱乐'}}</text><text class="small link">{{item.statusLabel}}</text></view>
+      <view class="service-name">{{item.serviceName}}</view><view class="number">订单：{{item.displayOrderNo}}</view><view class="muted small">老板：{{item.nickname}} · {{item.platform}}</view><view wx:if="{{item.gameId}}" class="muted small">游戏 ID：<text selectable="{{true}}">{{item.gameId}}</text></view><view class="muted small">下单时间：{{item.createdText || '—'}}（北京时间）</view><view class="muted small">预约服务：{{item.date}} {{item.slot}} · {{item.pricing==='hour'?item.hours+' 小时':'1 单'}}</view>
+      <view wx:if="{{item.note}}" class="task-note">需求：{{item.note}}</view><view wx:if="{{item.aftercareReason}}" class="notice">售后原因：{{item.aftercareReason}}</view><view wx:if="{{item.resolution}}" class="task-note">处理结果：{{item.resolution}}</view>
+      <view class="order-foot"><view><text class="muted small">{{item.workerSettlement?'已入账':'预计到手'}} </text><text class="total">{{item.workerNetText || '—'}} 元</text></view><text class="link small" data-id="{{item.id}}" bindtap="open">查看详情 ›</text></view>
+      <block>
+        <button wx:if="{{item.status==='serving'||item.status==='assigned'}}" class="primary" data-id="{{item.id}}" data-action="{{item.status==='assigned'?'accept':'finish'}}" bindtap="act" disabled="{{busy||confirming}}">{{item.status==='assigned'?'开始服务':'上传完结图片'}}</button>
+        <view wx:if="{{item.status==='completion_review'}}" class="footer-note">图片已提交，等待客服审核</view><view wx:if="{{item.status==='review'}}" class="footer-note">已提交，等待老板确认</view>
+        <view wx:if="{{item.status==='aftercare'}}" class="footer-note">客服正在跟进，请配合核实服务情况</view>
+        <view wx:if="{{item.status==='completed'}}" class="footer-note">{{item.workerSettlement?'服务已完成，金额已入账':'服务已完成，本单无钱包入账'}}</view>
+        <view wx:if="{{item.status==='cancelled'}}" class="footer-note">该预约已取消</view>
+      </block>
+    </view>
+    <view wx:if="{{moreError}}" class="notice">{{moreError}}</view><button wx:if="{{hasMore}}" class="secondary" bindtap="more" loading="{{loadingMore}}" disabled="{{busy||confirming||loadingMore}}">{{moreError?'重试加载':'加载更多订单'}}</button>
+    <view class="footer-note">任务按分类分页显示，统计覆盖本人全部任务<view>订单金额为服务报价，不代表打手收入</view></view>
+    <button class="secondary" bindtap="customer">回到老板端 · 浏览服务</button>
+    </view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,8 @@
+@import "../../styles/tab-pages.wxss";
+.hub-page > button.contact-card { display: block; width: 100%; max-width: none; margin: 24rpx 0 0; padding: 30rpx; text-align: left; line-height: 1.5; font-weight: 400; color: inherit; }
+.inbox-heading { margin-top: 30rpx; }
+.inbox-heading .hub-card-title { margin: 0; }
+.inbox-item { margin-top: 16rpx; }
+.inbox-item .hub-row { gap: 12rpx; }
+.inbox-link { flex-shrink: 0; }
+.hub-page > button.inbox-more { width: 100%; }

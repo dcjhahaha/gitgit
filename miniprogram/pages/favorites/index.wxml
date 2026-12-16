@@ -1,0 +1,17 @@
+<view class="page">
+  <view class="small muted">收藏保存在当前设备。</view>
+  <view wx:if="{{error}}" class="notice">{{error}}<view class="link" bindtap="onShow">重试</view></view>
+  <view wx:elif="{{!items.length&&!loading&&!hasMore}}" class="card empty">
+    <view>还没有收藏的商品</view>
+    <button class="secondary" bindtap="browse">去选商品</button>
+  </view>
+  <view wx:for="{{items}}" wx:key="id" class="card favorite-row" data-id="{{item.id}}" bindtap="open">
+    <product-poster wx:if="{{!item.unavailable}}" product="{{item}}" size="{{100}}"/>
+    <view class="favorite-info">
+      <view class="service-name">{{item.unavailable?'商品暂不可查看':item.name}}</view>
+      <view class="small muted">{{item.unavailable?'下拉刷新重试':item.coinText+' 币 / '+item.unit}}</view>
+    </view>
+    <button class="favorite-remove" data-id="{{item.id}}" catchtap="remove" disabled="{{loading}}">移除</button>
+  </view>
+  <button wx:if="{{hasMore}}" class="secondary" bindtap="more" loading="{{loading}}" disabled="{{loading}}">加载更多</button>
+</view>

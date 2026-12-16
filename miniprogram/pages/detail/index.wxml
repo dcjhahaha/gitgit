@@ -1,0 +1,65 @@
+<view class="page" wx:if="{{loading}}"><view class="empty">正在加载订单…</view></view>
+<view class="page" wx:elif="{{error}}"><view class="card empty"><view class="empty-title">暂时无法查看订单</view><view class="small">{{error}}</view><button class="secondary" bindtap="refresh">重新加载</button></view></view>
+<view class="page order-page" wx:elif="{{order}}">
+  <view class="order-banner">
+    <view class="order-banner-top"><view class="order-status">{{order.statusLabel}}</view><text class="order-mode">{{hallPreview?'接单大厅':order.assignmentMode==='designated'?'指定订单':'订单进度'}}</text></view>
+    <view class="order-hint">{{statusHint}}</view>
+  </view>
+  <view wx:if="{{confirmationActive}}" class="confirmation-card"><view class="confirmation-title">{{confirmationExpired?'确认时间已到':'自动完成倒计时'}}</view><view class="confirmation-clock">{{confirmationRemaining}}</view><view class="confirmation-note">{{confirmationExpired?'等待云端处理，请刷新查看最新状态。':'客服已审核通过，24 小时内未确认且未申请售后，系统将自动完成订单。'}}</view><view class="confirmation-note">确认截止：{{confirmationDeadlineText}}</view><view class="confirmation-note">如有问题请及时申请售后；售后处理中不会自动完成。</view></view>
+  <view class="order-overview">
+    <view class="order-section-title">下单老板</view>
+    <view class="order-person">
+      <image class="order-avatar" src="/assets/profile/avatar.png" mode="aspectFill"/>
+      <view class="order-person-info"><view class="order-person-name">{{order.nickname || '老板'}}</view><view class="order-meta">{{order.paymentLabel}}</view></view>
+    </view>
+    <view wx:if="{{order.assignedOpenid}}" class="order-person order-worker">
+      <image class="order-avatar" src="{{workerAvatar || '/assets/profile/avatar.png'}}" mode="aspectFill" binderror="workerAvatarError"/>
+      <view class="order-person-info"><view class="order-meta">当前打手</view><view class="order-person-name">{{order.assignedProfile.name || order.playerName}}</view><view wx:if="{{order.assignedProfile.category}}" class="order-meta">{{order.assignedProfile.category}}</view></view>
+    </view>
+  </view>
+  <view class="order-overview">
+    <view class="order-section-title">商品信息</view>
+    <view class="order-merchandise">
+      <product-poster product="{{orderPoster}}" size="{{132}}"/>
+      <view class="order-merchandise-copy">
+        <view class="order-person-name">{{order.serviceName}}</view>
+        <view class="order-item-price"><text wx:if="{{unitQuote}}">{{unitQuote}} 币 / {{order.pricing==='hour'?'小时':'单'}}</text><text>{{order.pricing==='hour'?order.hours+' 小时':'1 单'}}</text></view>
+        <view wx:if="{{order.serviceDescription}}" class="order-meta order-service-copy">{{order.serviceDescription}}</view>
+      </view>
+    </view>
+  </view>
+  <view class="order-overview">
+    <view class="order-section-title">订单信息</view>
+    <view class="order-line"><text>订单编号</text><view><text selectable="{{true}}">{{order.displayOrderNo}}</text><text class="order-copy" bindtap="copyId">复制</text></view></view>
+    <view class="order-line"><text>游戏平台</text><view>{{order.platform || '—'}}</view></view>
+    <view class="order-line"><text>下单备注</text><view>{{order.note || '无'}}</view></view>
+    <view class="order-line"><text>下单时间</text><view>{{order.createdText || '—'}}<view class="order-meta" wx:if="{{order.createdText}}">北京时间</view></view></view>
+    <view class="order-line"><text>预约时间</text><view>{{order.date}} {{order.slot}}</view></view>
+    <view class="order-line"><text>接单方式</text><view>{{order.assignmentMode==='designated'?'指定打手 · '+order.originalDesignatedName:'大厅抢单'}}</view></view>
+    <view class="order-line" wx:if="{{!hallPreview&&order.gameId}}"><text>游戏 ID</text><view><text selectable="{{true}}">{{order.gameId}}</text><text class="order-copy" bindtap="copyGameId">复制</text></view></view>
+    <view class="order-line" wx:if="{{!hallPreview&&order.contact}}"><text>联系方式</text><view>{{order.contact}}</view></view>
+  </view>
+  <view wx:if="{{order.cancelReason}}" class="notice">取消申请：{{order.cancelReason}}<view wx:if="{{order.cancelReview}}">审核说明：{{order.cancelReview}}</view></view>
+  <view wx:if="{{cancelUnavailable}}" class="notice">取消审核暂不可用，请联系管理员处理。</view>
+  <view wx:if="{{finishUnavailable}}" class="notice">完结图片功能暂不可用，请联系管理员更新服务。</view>
+  <view wx:if="{{canFinish}}" class="card"><view class="service-name">上传完结图片</view><view class="muted small">上传 1—6 张清晰截图，每张压缩后不超过 1 MB。请展示本单服务结果，避免包含无关聊天和个人信息。</view>
+  <view class="evidence-grid"><view wx:for="{{draftImages}}" wx:key="id" class="evidence-tile"><image src="{{item.url}}" mode="aspectFill" data-index="{{index}}" data-group="draft" bindtap="previewEvidence"/><button class="evidence-remove" data-id="{{item.id}}" bindtap="removeEvidence" disabled="{{busy||uploading}}">删除</button></view></view>
+  <button class="secondary" bindtap="chooseEvidence" disabled="{{busy||uploading||order.completionDraft.length>=6}}" loading="{{uploading}}">{{uploading?uploadProgress:'从相册选择 / 拍照上传'}}</button>
+  <textarea class="completion-note" value="{{completionNote}}" bindinput="completionInput" maxlength="200" placeholder="完结说明（选填）：完成目标、服务时间等"/>
+  <view wx:if="{{uploadError}}" class="notice">{{uploadError}}</view><view wx:if="{{pendingEvidence}}" class="notice"><view>还有 {{pendingEvidence}} 张待确认图片</view><button wx:if="{{evidenceRetryEnabled}}" class="secondary" bindtap="retryEvidence" disabled="{{uploading||busy}}">重试剩余图片</button><view wx:else class="small">安全重试需要更新 clubService 云函数，请先核对已上传图片。</view><view class="link small" bindtap="discardEvidence">清除待传队列（保留已上传图片）</view></view><view class="small muted">大图自动压缩，上传后请点开检查关键文字；离开本页前先处理待传图片。</view>
+  <button class="primary" data-action="finish" bindtap="action" disabled="{{busy||uploading||imagesLoading||pendingEvidence||!order.completionDraft.length}}">提交客服审核</button></view>
+  <view wx:if="{{order.completionSubmission}}" class="card"><view class="service-name">完结凭证</view><view class="tag">{{order.completionSubmission.status==='pending'?'待客服审核':order.completionSubmission.status==='approved'?'客服已通过':'已退回，请补图'}}</view><view class="evidence-grid"><image wx:for="{{submittedImages}}" wx:key="id" src="{{item.url}}" mode="aspectFill" data-index="{{index}}" data-group="submitted" bindtap="previewEvidence"/></view><view wx:if="{{order.completionSubmission.note}}" class="task-note">完结说明：{{order.completionSubmission.note}}</view><view wx:if="{{order.completionSubmission.reviewReason}}" class="notice">审核说明：{{order.completionSubmission.reviewReason}}</view>
+  <block wx:if="{{canReviewCompletion}}"><button class="primary" data-action="approve_finish" bindtap="reviewCompletion" disabled="{{busy||imagesLoading||imageError||!submittedImages.length}}">图片核实无误 · 审核通过</button><button class="secondary" data-action="reject_finish" bindtap="reviewCompletion" disabled="{{busy||imagesLoading||imageError}}">退回补充图片</button></block></view>
+  <view wx:if="{{imagesLoading}}" class="muted small">正在加载完结图片…</view><view wx:if="{{imageError}}" class="notice">{{imageError}}<view class="link" bindtap="loadEvidence">重新加载图片</view></view>
+  <button wx:if="{{canComplete}}" class="primary" data-action="complete" bindtap="action" disabled="{{busy}}">确认服务完成</button><button wx:if="{{canCancel}}" class="secondary" data-action="cancel" bindtap="action" disabled="{{busy}}">申请取消预约</button>
+  <view wx:if="{{canAftercare}}" class="card"><view class="service-name">需要售后帮助？</view><view class="muted small">描述具体问题，方便客服跟进。</view><textarea style="margin-top:20rpx" maxlength="200" placeholder="请描述问题（5—200 字）" bindinput="reasonInput"/><button class="secondary" data-action="aftercare" bindtap="action" disabled="{{busy}}">申请售后</button></view><button class="secondary" open-type="contact" disabled="{{busy||uploading}}">联系客服</button><view class="footer-note">仅联系客服不会暂停自动完成；订单有争议时，请同时提交售后申请。</view>
+  <view class="card"><view class="service-name">订单进度</view><view class="timeline"><view wx:for="{{order.history}}" wx:key="index" class="timeline-item"><view>{{item.text}}</view><view class="muted small">{{item.timeText}}</view></view></view></view>
+  <view class="order-dock">
+    <view class="order-dock-quote"><view class="order-meta">{{order.workerEstimate?(order.workerSettlement?'已入账':'预计到手 · 已扣'+order.workerEstimate.percent+'%'):'订单参考价'}}</view><text>{{order.workerEstimate?(order.workerNetText+' 元'):(order.coinText || '—')+' 币'}}</text></view>
+    <button wx:if="{{canGrab}}" class="order-dock-action" bindtap="grab" disabled="{{busy}}">立即抢单</button>
+    <button wx:elif="{{canStart}}" class="order-dock-action" data-action="accept" bindtap="action" disabled="{{busy}}">确认开工</button>
+    <button wx:elif="{{canChat}}" class="order-dock-action" bindtap="openChat" disabled="{{busy||uploading}}">{{role==='admin'?'查看聊天记录':'订单聊天'}}</button>
+    <button wx:else class="order-dock-action" bindtap="refresh" disabled="{{busy||uploading}}">刷新订单</button>
+  </view>
+</view>
+<view wx:else class="empty">订单不存在或无权查看</view>

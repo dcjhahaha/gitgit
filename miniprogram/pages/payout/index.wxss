@@ -1,0 +1,7 @@
+.page button { width: 100%; }
+.page button.primary { background: #ffd65b; color: #4c3d21; }
+.code-preview { display: block; width: 280rpx; height: 280rpx; margin: 20rpx auto; }
+.code-saved { background: #f8f5e9; padding: 28rpx; margin-top: 16rpx; text-align: center; border-radius: 16rpx; color: #907431; font-size: 25rpx; }
+.remove-code { text-align: center; padding: 20rpx 0 0; color: #a47562; font-size: 24rpx; }
+.payout-tip { margin-top: 18rpx; }
+.payout-reason { box-sizing: border-box; width: 100%; margin-top: 20rpx; background: #f6f7f9; border-radius: 12rpx; padding: 18rpx; height: 180rpx; }

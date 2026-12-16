@@ -1,0 +1,6 @@
+.profile-editor { text-align: center; }
+.avatar { display: block; width: 156rpx; height: 156rpx; border-radius: 50%; margin: 10rpx auto 26rpx; background: #f0f0f0; }
+.remove-avatar { padding: 20rpx; color: #8e7b51; font-size: 24rpx; }
+.profile-editor .muted { margin-top: 18rpx; }
+.page button { width: 100%; }
+.page button.primary { background: #ffd65b; color: #4c3d21; }

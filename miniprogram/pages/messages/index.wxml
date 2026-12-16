@@ -1,0 +1,19 @@
+<view class="hub-page">
+  <view class="hub-heading">消息中心</view>
+  <view class="hub-row inbox-heading"><view class="hub-card-title">订单会话</view><text class="hub-link" bindtap="refresh">刷新</text></view>
+  <view wx:if="{{worker}}" class="tabs">
+    <view class="tab {{scope==='customer'?'active':''}}" data-scope="customer" bindtap="refresh">我下的单</view>
+    <view class="tab {{scope==='worker'?'active':''}}" data-scope="worker" bindtap="refresh">我接的单</view>
+  </view>
+  <view wx:if="{{error}}" class="hub-card hub-subtitle">{{error}}</view>
+  <view wx:elif="{{loading&&!items.length}}" class="hub-card hub-subtitle">正在加载会话…</view>
+  <view wx:elif="{{!items.length&&!hasMore}}" class="hub-card hub-subtitle">有打手接单后，会话会出现在这里。</view>
+  <view wx:for="{{items}}" wx:key="id" class="hub-card inbox-item" data-id="{{item.id}}" bindtap="open" hover-class="hub-pressed">
+    <view class="hub-row"><view class="hub-card-title">{{scope==='worker'?item.nickname:(item.playerName||'接单打手')}}</view><text class="hub-badge">{{item.statusLabel}}</text></view>
+    <view class="hub-subtitle">{{item.serviceName}}</view>
+    <view class="hub-row"><text class="number">单号 {{item.displayOrderNo}}</text><text class="hub-link inbox-link">进入会话 ›</text></view>
+  </view>
+  <button wx:if="{{hasMore}}" class="secondary inbox-more" bindtap="more" loading="{{loading}}" disabled="{{loading}}">{{error?'重试':'更多会话'}}</button>
+  <view class="hub-card hub-row" bindtap="orders" hover-class="hub-pressed"><text>查看我的订单</text><text class="hub-link">查看 ›</text></view>
+  <button class="hub-card contact-card" open-type="contact" hover-class="hub-pressed"><view class="hub-row"><view class="hub-card-title">俱乐部客服</view><text class="hub-badge">咨询 ›</text></view><view class="hub-subtitle">订单或售后问题可联系客服。</view></button>
+</view>

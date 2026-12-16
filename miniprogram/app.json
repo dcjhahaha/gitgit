@@ -1,0 +1,83 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/orders/index",
+    "pages/me/index",
+    "pages/booking/index",
+    "pages/detail/index",
+    "pages/desk/index",
+    "pages/join/index",
+    "pages/applications/index",
+    "pages/manage/index",
+    "pages/staff/index",
+    "pages/product/index",
+    "pages/wallet/index",
+    "pages/categories/index",
+    "pages/crew/index",
+    "pages/messages/index",
+    "pages/rankings/index",
+    "pages/feedback/index",
+    "pages/products/index",
+    "pages/product-edit/index",
+    "pages/payout/index",
+    "pages/payout-review/index",
+    "pages/profile-edit/index",
+    "pages/hall/index",
+    "pages/order-chat/index",
+    "pages/favorites/index"
+  ],
+  "subPackages": [
+    {"root":"pages/worker-wallet","pages":["index"]}
+  ],
+  "usingComponents": {
+    "product-poster": "/components/product-poster/index"
+  },
+  "window": {
+    "navigationBarTitleText": "三角洲俱乐部",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f6f7f9",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#929298",
+    "selectedColor": "#d6a314",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "assets/tab-home.png",
+        "selectedIconPath": "assets/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/categories/index",
+        "text": "分类",
+        "iconPath": "assets/tab-categories.png",
+        "selectedIconPath": "assets/tab-categories-active.png"
+      },
+      {
+        "pagePath": "pages/crew/index",
+        "text": "陪玩",
+        "iconPath": "assets/tab-crew.png",
+        "selectedIconPath": "assets/tab-crew-active.png"
+      },
+      {
+        "pagePath": "pages/messages/index",
+        "text": "消息",
+        "iconPath": "assets/tab-messages.png",
+        "selectedIconPath": "assets/tab-messages-active.png"
+      },
+      {
+        "pagePath": "pages/me/index",
+        "text": "我的",
+        "iconPath": "assets/tab-me.png",
+        "selectedIconPath": "assets/tab-me-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}
